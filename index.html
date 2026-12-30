@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="채널 운영자가 자신의 Windows PC에서 YouTube 영상을 준비하고 공개를 예약하는 게시 도구입니다.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>MapLayer Publisher 소개</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142a27;
+      --muted: #405751;
+      --accent: #075748;
+      --paper: #f4f7f1;
+      --line: #cbd8ce;
+      --white: #fff;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent); text-underline-offset: .23em; }
+    a:hover { text-decoration-thickness: .14em; }
+    :focus-visible { outline: 3px solid #a13a15; outline-offset: 4px; }
+    .skip { position: absolute; top: .5rem; left: .5rem; padding: .5rem 1rem; background: var(--white); transform: translateY(-150%); }
+    .skip:focus { transform: none; z-index: 2; }
+    .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1.25rem; padding-block: .75rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); font-weight: 750; text-decoration: none; }
+    .mark { flex: none; width: 1.35rem; height: 1.35rem; border-radius: .3rem; border: 2px solid var(--accent); box-shadow: inset 0 -4px var(--paper), inset 0 -7px var(--accent); }
+    .bar nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .bar a { padding-block: .35rem; }
+    [aria-current="page"] { font-weight: 750; text-decoration-thickness: .14em; }
+    h1, h2, h3 { margin: 0; line-height: 1.3; }
+    h1 { font-size: clamp(2.35rem, 6vw, 4.4rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.1rem; letter-spacing: -.025em; }
+    p { margin: .65rem 0 0; }
+    .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
+    .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1.25rem; padding-block: 1.2rem; }
+    main { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 7vw, 4.5rem); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(9rem, .34fr);
+      align-items: stretch;
+      gap: 1.5rem;
+      min-height: 20rem;
+      padding: clamp(1.4rem, 5vw, 3.5rem);
+      border-radius: 1.3rem;
+      background: #132f29;
+      color: #f8fbf5;
+    }
+    .hero-copy { align-self: center; }
+    .hero p { max-width: 40ch; margin-block: 1.15rem 1.6rem; color: #e1eee4; font-size: 1.12rem; }
+    .hero a { display: inline-block; border-radius: .5rem; padding: .55rem 1rem; background: #e2f1c7; color: #13352a; font-weight: 750; }
+    .hero a:focus-visible { outline-color: #f9c48d; }
+    .contours {
+      position: relative;
+      align-self: center;
+      min-height: 12rem;
+      overflow: hidden;
+      border-radius: .7rem;
+      background-color: #1b3b32;
+      background-image: repeating-radial-gradient(ellipse at 27% 88%, transparent 0 12px, #588573 13px 14px, transparent 15px 26px);
+    }
+    .contours::after { content: ""; position: absolute; inset: 14% 14%; border-block: 1px solid #b7d8ad; transform: rotate(-26deg); }
+    .features { margin-block: 2.25rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+    .steps li { padding: 1.2rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--white); }
+    .steps p, .scope p { color: var(--muted); }
+    .scope { border-top: 1px solid var(--line); padding-top: 1.35rem; }
+    .scope p { max-width: 65ch; }
+    @media (max-width: 44rem) {
+      .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .contours { min-height: 5rem; }
+      .steps { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>MapLayer Publisher</a>
+      <nav aria-label="주 메뉴">
+        <a href="./" aria-current="page">소개</a>
+        <a href="privacy.html">개인정보 처리방침</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="app-title">
+      <div class="hero-copy">
+        <h1 id="app-title">MapLayer Publisher</h1>
+        <p>채널 운영자가 자신의 Windows PC에서 YouTube 영상을 준비하고 공개를 예약하는 게시 도구입니다.</p>
+        <a href="privacy.html">개인정보 처리방침 읽기</a>
+      </div>
+      <div class="contours" aria-hidden="true"></div>
+    </section>
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">게시 흐름</h2>
+      <ul class="steps" role="list">
+        <li>
+          <h3>게시 내용 확인</h3>
+          <p>전송 전에 영상 파일과 제목, 설명, 공개 예정 시각을 검토합니다.</p>
+        </li>
+        <li>
+          <h3>비공개로 업로드</h3>
+          <p>승인한 영상을 비공개로 전송하고, 필요한 썸네일과 자막을 적용합니다.</p>
+        </li>
+        <li>
+          <h3>공개 예약 승인</h3>
+          <p>영상 처리 상태를 확인하고 별도로 승인한 시각에 공개를 예약합니다.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="scope" aria-labelledby="scope-title">
+      <h2 id="scope-title">이용 범위</h2>
+      <p>게시 도구는 운영자 전용입니다. YouTube API Services에 연결할 때 로컬에 등록된 채널을 확인하고 해당 채널에서만 게시 작업을 진행합니다. 이 웹사이트는 도구 소개와 개인정보 처리방침을 제공합니다.</p>
+      <p>MapLayer Publisher를 이용하면 <a href="https://www.youtube.com/t/terms">YouTube 서비스 약관</a>에 동의한 것으로 간주합니다.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><span>MapLayer Publisher</span><a href="privacy.html">개인정보 처리방침</a></div>
+  </footer>
+</body>
+</html>
